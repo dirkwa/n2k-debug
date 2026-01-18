@@ -3,7 +3,6 @@ import React, { useState } from 'react'
 import { Subject } from 'rxjs'
 import { useObservableState } from 'observable-hooks'
 import { pgnsById } from '../types'
-import { Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap'
 
 interface SentencePanelProps {
   selectedPgn: Subject<any>
@@ -18,27 +17,35 @@ export const SentencePanel = (props: SentencePanelProps) => {
 
   return (
     <>
-      <Nav tabs>
-        <NavItem>
-          <NavLink className={activeTab === DATA_TAB_ID ? 'active ' : ''} onClick={() => setActiveTab(DATA_TAB_ID)}>
+      <ul className="nav nav-tabs">
+        <li className="nav-item">
+          <button
+            type="button"
+            className={`nav-link ${activeTab === DATA_TAB_ID ? 'active' : ''}`}
+            onClick={() => setActiveTab(DATA_TAB_ID)}
+          >
             Data
-          </NavLink>
-        </NavItem>
-        <NavItem>
-          <NavLink className={activeTab === PGNDEF_TAB_ID ? 'active ' : ''} onClick={() => setActiveTab(PGNDEF_TAB_ID)}>
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            type="button"
+            className={`nav-link ${activeTab === PGNDEF_TAB_ID ? 'active' : ''}`}
+            onClick={() => setActiveTab(PGNDEF_TAB_ID)}
+          >
             PGN Definition
-          </NavLink>
-        </NavItem>
-      </Nav>
-      <TabContent activeTab={activeTab}>
-        <TabPane tabId={DATA_TAB_ID}>
+          </button>
+        </li>
+      </ul>
+      <div className="tab-content">
+        <div className={`tab-pane ${activeTab === DATA_TAB_ID ? 'show active' : ''}`}>
           <h5>{pgnsById[pgnData?.pgn]?.Description}</h5>
           <pre>{JSON.stringify(pgnData, null, 2)}</pre>
-        </TabPane>
-        <TabPane tabId={PGNDEF_TAB_ID}>
+        </div>
+        <div className={`tab-pane ${activeTab === PGNDEF_TAB_ID ? 'show active' : ''}`}>
           <pre>{JSON.stringify(pgnsById[pgnData?.pgn], null, 2)}</pre>
-        </TabPane>
-      </TabContent>
+        </div>
+      </div>
     </>
   )
 }

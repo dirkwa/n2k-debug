@@ -2,7 +2,6 @@ import { PGNs } from '@canboat/pgns'
 import { useObservableState } from 'observable-hooks'
 import React from 'react'
 import Select from 'react-select'
-import { Col, Input, Label, Row, Table } from 'reactstrap'
 import { Subject } from 'rxjs'
 import { EventData, PgnData, PgnNumber, UnparsedPgn, isUnparsedPgn } from '../types'
 
@@ -44,7 +43,7 @@ export const DataList = (props: DataListProps) => {
         overflow: 'auto',
       }}
     >
-      <Table responsive bordered striped size="sm">
+      <table className="table table-responsive table-bordered table-striped table-sm">
         <thead>
           <tr>
             <th>Timestamp</th>
@@ -85,7 +84,7 @@ export const DataList = (props: DataListProps) => {
             }
           })}
         </tbody>
-      </Table>
+      </table>
     </div>
   )
 }
@@ -140,8 +139,8 @@ export const FilterPanel = (props: FilterPanelProps) => {
   const doFiltering = useObservableState(props.doFiltering)
   return (
     <>
-      <Row>
-        <Col xs="12" md="11">
+      <div className="row">
+        <div className="col-12 col-md-11">
           <Select
             value={selectedValues?.map(toPgnOption)}
             isMulti
@@ -151,22 +150,22 @@ export const FilterPanel = (props: FilterPanelProps) => {
             classNamePrefix="select"
             onChange={(values) => props.filterPgns.next(values.map((v) => v.value as PgnNumber))}
           />
-        </Col>
-        <Col xs="12" md="1" align="right">
-          <Label className="switch switch-text switch-primary">
-            <Input
+        </div>
+        <div className="col-12 col-md-1 text-end">
+          <label className="switch switch-text switch-primary">
+            <input
               type="checkbox"
               id="Meta"
               name="meta"
-              className="switch-input"
+              className="switch-input form-check-input"
               onChange={() => props.doFiltering.next(!doFiltering)}
               checked={doFiltering}
             />
             <span className="switch-label" data-on="Yes" data-off="No" />
             <span className="switch-handle" />
-          </Label>
-        </Col>
-      </Row>
+          </label>
+        </div>
+      </div>
     </>
   )
 }

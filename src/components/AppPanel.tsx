@@ -1,21 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardBody, CardHeader, Col, Row } from 'reactstrap'
 import { ReplaySubject } from 'rxjs'
-// import * as pkg from '../../package.json'
-import { EventData, PgnData, PgnNumber, UnparsedPgn } from '../types'
-import { DataList, FilterPanel, PgnOption } from './DataList'
+import { EventData, PgnData, PgnNumber } from '../types'
+import { DataList, FilterPanel } from './DataList'
 import { SentencePanel } from './SentencePanel'
-
-// const SAFEPLUGINID = pkg.name.replace(/[-@/]/g, '_')
-// const saveSettingsItems = (items: any) => {
-//   let settings
-//   try {
-//     settings = JSON.parse(window.localStorage.getItem(SAFEPLUGINID) || '')
-//   } catch (e) {
-//     settings = {}
-//   }
-//   window.localStorage.setItem(SAFEPLUGINID, JSON.stringify({ ...settings, ...items }))
-// }
 
 const AppPanel = (props: any) => {
   const [ws, setWs] = useState(null)
@@ -44,31 +31,31 @@ const AppPanel = (props: any) => {
   }, [])
 
   return (
-    <Card>
-      <CardHeader>NMEA 2000 Debugging Utility</CardHeader>
-      <CardBody>
+    <div className="card">
+      <div className="card-header">NMEA 2000 Debugging Utility</div>
+      <div className="card-body">
         <div id="content">
-          <Row>
-            <Col xs="12" md="6">
+          <div className="row">
+            <div className="col-12 col-md-6">
               <FilterPanel doFiltering={doFiltering} filterPgns={filterPgns} />
-            </Col>
-          </Row>
-          <Row>
-            <Col xs="12" md="6">
+            </div>
+          </div>
+          <div className="row">
+            <div className="col-12 col-md-6">
               <DataList
                 data={data}
                 filterPgns={filterPgns}
                 doFiltering={doFiltering}
                 onRowClicked={(row: any) => selectedPgn.next(row.data)}
               />
-            </Col>
-            <Col xs="12" md="6">
+            </div>
+            <div className="col-12 col-md-6">
               <SentencePanel selectedPgn={selectedPgn}></SentencePanel>
-            </Col>
-          </Row>
+            </div>
+          </div>
         </div>
-      </CardBody>
-    </Card>
+      </div>
+    </div>
   )
 }
 

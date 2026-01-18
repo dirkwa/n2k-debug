@@ -22,7 +22,7 @@ module.exports = {
         loader: 'babel-loader',
         exclude: /node_modules/,
         options: {
-          presets: ['@babel/preset-react'],
+          presets: [['@babel/preset-react', { runtime: 'classic' }]],
         },
       },
       {
@@ -52,7 +52,16 @@ module.exports = {
       exposes: {
         './AppPanel': './src/components/AppPanel',
       },
-      shared: [{ react: { singleton: true } }, 'react-dom'],
+      shared: {
+        react: {
+          singleton: true,
+          requiredVersion: false,
+        },
+        'react-dom': {
+          singleton: true,
+          requiredVersion: false,
+        },
+      },
     }),
     new WatchIgnorePlugin({
       paths: [path.resolve(__dirname, 'public/')],
